@@ -8,6 +8,7 @@ export const Home = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [viewMode, setViewMode] = useState("list");
     const [sortBy, setSortBy] = useState("market_cap_rank");
+    const [searchQuery, setSearchQuery] = useState("");
 
     const fetchCryptoData = async () => {
 
@@ -26,7 +27,11 @@ export const Home = () => {
     }, []);
 
     const filterAndSort = () => {
-        let filtered = [...cryptoList];
+        let filtered = cryptoList.filter((crypto) => {
+            return crypto.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                crypto.symbol.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                crypto.market_cap_rank == searchQuery;
+        });
 
         filtered.sort((a, b) => {
             switch (sortBy) {
@@ -54,6 +59,24 @@ export const Home = () => {
 
     return (
         <div className="app">
+            <header className="header">
+                <div className="header-content">
+                    <div className="logo-section">
+                        <h1>Coin Scope</h1>
+                        <p>Real-time cryptocurrency prices and market data</p>
+                    </div>
+
+                    <div className="search-section">
+                        <input
+                            type="text"
+                            className="search-input"
+                            placeholder="Search cryptos..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                    </div>
+                </div>
+            </header>
 
             <div className="controls">
                 <div className="filter-group">
