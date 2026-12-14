@@ -10,3 +10,13 @@ export const fetchCryptos = async () => {
 
     return response.json();
 }
+
+export const fetchCoinData = async (id) => {
+    const response = await fetch(`${BASE_URL}/coins/${id}?localization=false`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch coin data");
+    }
+
+    return response.json();
+}
