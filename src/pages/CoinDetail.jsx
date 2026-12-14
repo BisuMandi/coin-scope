@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { fetchCoinData, fetchChartData } from "../api/coinGecko";
-import { formatPrice } from "../utils/formatter";
+import { formatINRMarketCap, formatPrice } from "../utils/formatter";
 import {
     ResponsiveContainer,
     LineChart,
@@ -22,7 +22,6 @@ export const CoinDetail = () => {
     const loadCoinData = async () => {
         try {
             const data = await fetchCoinData(id);
-            console.log(data);
             setCoin(data);
         } catch (err) {
             console.log("Error fetching coin data".err.message);
@@ -44,8 +43,6 @@ export const CoinDetail = () => {
                     price: price[1].toFixed(2)
                 }
             ));
-
-            console.log(formattedData)
 
             setChartData(formattedData);
         } catch (err) {
@@ -181,9 +178,40 @@ export const CoinDetail = () => {
                     </ResponsiveContainer>
                 </div>
 
+                <div className="stats-grid">
+                    <div className="stat-card">
+                        <span className="stat-label">Market Cap</span>
+                        <span className="stat-value">
+                            ₹{formatINRMarketCap(coin.market_data.market_cap.inr)}
+                        </span>
+                    </div>
+
+                    <div className="stat-card">
+                        <span className="stat-label">Volume (24)</span>
+                        <span className="stat-value">
+                            ₹{formatINRMarketCap(coin.market_data.total_volume.inr)}
+                        </span>
+                    </div>
+
+                    <div className="stat-card">
+                        <span className="stat-label">Circulating Supply</span>
+                        <span className="stat-value">
+                            {coin.market_data.circulating_supply?.toLocaleString() || "N/A"}
+                        </span>
+                    </div>
+
+                    <div className="stat-card">
+                        <span className="stat-label">Total Supply</span>
+                        <span className="stat-value">
+                            {coin.market_data.total_supply?.toLocaleString() || "N/A"}
+                        </span>
+                    </div>
+                </div>
+
+                <footer className="footer">
+                    <p>Data provided by CoinGecko API</p>
+                </footer>
             </div>
         </div>
-
-        // < div > This is Coin details page: {id}</div >
     );
 }
