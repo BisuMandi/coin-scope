@@ -55,7 +55,7 @@ export const Home = () => {
 
     useEffect(() => {
         filterAndSort();
-    }, [sortBy, filteredList]);
+    }, [sortBy, cryptoList, searchQuery]);
 
     return (
         <div className="app">
